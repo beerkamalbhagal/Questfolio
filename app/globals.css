@@ -1,0 +1,406 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────────────────
+   Questfolio Design System
+   Dark + gamified. Apple/Vercel restraint. Shared by
+   marketing site and in-app dashboard.
+   ───────────────────────────────────────────────────────── */
+
+@theme inline {
+  /* Surfaces — semantic elevation tiers */
+  --color-bg-deep: #06060e;          /* page floor */
+  --color-bg-mid: #0d0d1c;           /* dashboard zone */
+  --color-bg-zone: #0a0a17;          /* campaigns / hero bands */
+  --color-bg-card: #11112a;          /* default card */
+  --color-bg-card-hover: #181834;    /* hover state */
+
+  /* Borders — semantic */
+  --color-border-subtle: rgba(255, 255, 255, 0.04);
+  --color-border-card: rgba(255, 255, 255, 0.07);
+  --color-border-hover: rgba(255, 255, 255, 0.12);
+
+  /* Text — semantic */
+  --color-text-primary: #f4f4ff;
+  --color-text-secondary: #b8b8d8;
+  --color-text-muted: #7171a0;
+  --color-text-faint: #565678;
+
+  /* Accents */
+  --color-accent-cyan: #00d9ff;
+  --color-accent-violet: #6d4cff;
+  --color-accent-purple: #b873ff;
+  --color-accent-gold: #ffd24a;
+  --color-accent-glow: #6dffb8;
+  --color-accent-pink: #ff5fb8;
+
+  /* Rarity */
+  --color-rarity-common: #98a3b3;
+  --color-rarity-rare: #4dc4ff;
+  --color-rarity-epic: #b873ff;
+  --color-rarity-legendary: #ffd24a;
+
+  /* Fonts */
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-display), var(--font-geist-sans), Inter, system-ui, sans-serif;
+
+  /* Motion */
+  --animate-glow-pulse: glow-pulse 3s ease-in-out infinite;
+  --animate-shimmer: shimmer 3s ease-in-out infinite;
+  --animate-level-up: level-up 0.6s ease-out forwards;
+  --animate-marquee: marquee 40s linear infinite;
+}
+
+/* ─────────────────────────────────────────────────────────
+   Global base
+   ───────────────────────────────────────────────────────── */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.08) transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-bg-deep);
+  color: var(--color-text-primary);
+  font-family:
+    var(--font-sans, Geist, Inter, system-ui, sans-serif);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "cv11", "ss01", "ss03";
+}
+
+::selection {
+  background: rgba(0, 217, 255, 0.25);
+  color: var(--color-text-primary);
+}
+
+/* ─────────────────────────────────────────────────────────
+   Gradient text — used SPARINGLY: hero H1, key stat numbers.
+   ───────────────────────────────────────────────────────── */
+
+.gradient-text {
+  background: linear-gradient(135deg, #00d9ff 0%, #b873ff 50%, #ffd24a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-cyan {
+  background: linear-gradient(135deg, #00d9ff 0%, #6dffb8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-purple {
+  background: linear-gradient(135deg, #b873ff 0%, #ffd24a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Hero-specific multi-stop gradient for "leveled up." — runs the full
+   brand neon palette horizontally across the word at hero scale only.
+   Reserved per imprint rule: the multi-stop gradient lives at hero
+   scale on the Hero section only. */
+.gradient-text-leveled {
+  background: linear-gradient(
+    92deg,
+    var(--color-accent-cyan) 0%,
+    var(--color-accent-violet) 28%,
+    var(--color-accent-purple) 52%,
+    var(--color-accent-pink) 76%,
+    var(--color-accent-gold) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ─────────────────────────────────────────────────────────
+   Glow — only for deliberate moments (level-up, selected).
+   ───────────────────────────────────────────────────────── */
+
+.glow-cyan { box-shadow: 0 0 24px rgba(0, 217, 255, 0.18); }
+.glow-purple { box-shadow: 0 0 24px rgba(184, 115, 255, 0.18); }
+.glow-gold { box-shadow: 0 0 24px rgba(255, 210, 74, 0.18); }
+
+/* ─────────────────────────────────────────────────────────
+   Backgrounds — restrained gradients.
+   ───────────────────────────────────────────────────────── */
+
+.mesh-bg {
+  background:
+    radial-gradient(ellipse 70% 50% at 50% -10%, rgba(0, 217, 255, 0.10) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 50% at 15% 100%, rgba(184, 115, 255, 0.06) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 50% at 85% 100%, rgba(255, 210, 74, 0.04) 0%, transparent 55%);
+}
+
+.mesh-bg-hero {
+  background:
+    radial-gradient(ellipse 90% 60% at 50% 0%, rgba(0, 217, 255, 0.14) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 50% at 10% 100%, rgba(184, 115, 255, 0.08) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 50% at 90% 100%, rgba(255, 210, 74, 0.06) 0%, transparent 55%);
+}
+
+.mesh-bg-zone {
+  background:
+    radial-gradient(ellipse 90% 80% at 50% 50%, rgba(13, 13, 28, 1) 0%, transparent 100%);
+}
+
+.grid-pattern {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.grid-pattern::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent, var(--color-bg-deep) 90%);
+  pointer-events: none;
+}
+
+/* ─────────────────────────────────────────────────────────
+   Shared component primitives.
+   Used by BOTH marketing site & dashboard.
+   ───────────────────────────────────────────────────────── */
+
+/* Card — base anatomy shared by all panels */
+.card {
+  position: relative;
+  border-radius: 16px;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border-card);
+}
+
+.card-hover {
+  transition:
+    border-color 200ms ease-out,
+    background-color 200ms ease-out,
+    transform 200ms ease-out;
+}
+.card-hover:hover {
+  border-color: var(--color-border-hover);
+  background: var(--color-bg-card-hover);
+  transform: translateY(-1px);
+}
+
+/* Chip — eyebrow label, ALL section headers & badges use this */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid var(--color-border-card);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--color-text-secondary);
+}
+
+/* Chip color modifiers — pick ONE accent per section */
+.chip-cyan {
+  border-color: rgba(0, 217, 255, 0.20);
+  background: rgba(0, 217, 255, 0.06);
+  color: var(--color-accent-cyan);
+}
+.chip-purple {
+  border-color: rgba(184, 115, 255, 0.20);
+  background: rgba(184, 115, 255, 0.06);
+  color: var(--color-accent-purple);
+}
+.chip-gold {
+  border-color: rgba(255, 210, 74, 0.20);
+  background: rgba(255, 210, 74, 0.06);
+  color: var(--color-accent-gold);
+}
+.chip-glow {
+  border-color: rgba(109, 255, 184, 0.20);
+  background: rgba(109, 255, 184, 0.06);
+  color: var(--color-accent-glow);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 10px;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  transition:
+    transform 180ms ease-out,
+    box-shadow 180ms ease-out,
+    background-color 180ms ease-out,
+    border-color 180ms ease-out;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #00d9ff 0%, #b873ff 100%);
+  color: #06060e;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 4px 14px rgba(0, 217, 255, 0.15);
+}
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 8px 24px rgba(0, 217, 255, 0.25);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border-card);
+}
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--color-border-hover);
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  color: var(--color-text-secondary);
+  background: transparent;
+}
+.btn-ghost:hover {
+  color: var(--color-text-primary);
+}
+
+/* Hairline divider */
+.hairline {
+  height: 1px;
+  margin: 0;
+  background: var(--color-border-subtle);
+  border: 0;
+}
+
+/* ─────────────────────────────────────────────────────────
+   Hero primitives — small step cards on the new homepage.
+   Mirrors the imprint "ex-pricing-tier" pattern: canvas-soft
+   on dark band, hairline border, 18px radius, mono-uppercase
+   eyebrow, display-weight card name.
+   ───────────────────────────────────────────────────────── */
+
+.step-card {
+  position: relative;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--color-border-card);
+  padding: 18px 20px;
+  text-align: left;
+  transition:
+    border-color 200ms ease-out,
+    background-color 200ms ease-out,
+    transform 200ms ease-out;
+}
+
+.step-card:hover {
+  border-color: var(--color-border-hover);
+  background: rgba(255, 255, 255, 0.06);
+  transform: translateY(-1px);
+}
+
+/* Action button pair at the bottom of the hero.
+   Two full-pill CTAs share the same shape grammar — the imprint
+   rule that all marketing CTAs use {rounded.pill} exactly. */
+
+.btn-pill-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 9999px;
+  padding: 11px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  background: rgba(0, 217, 255, 0.14);
+  color: var(--color-accent-cyan);
+  border: 1px solid rgba(0, 217, 255, 0.32);
+  transition:
+    transform 180ms ease-out,
+    background-color 180ms ease-out,
+    border-color 180ms ease-out;
+}
+
+.btn-pill-primary:hover {
+  transform: translateY(-1px);
+  background: rgba(0, 217, 255, 0.20);
+  border-color: rgba(0, 217, 255, 0.50);
+}
+
+.btn-pill-primary:focus-visible {
+  outline: 2px solid var(--color-accent-cyan);
+  outline-offset: 2px;
+}
+
+.btn-pill-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 9999px;
+  padding: 11px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-border-card);
+  transition:
+    transform 180ms ease-out,
+    background-color 180ms ease-out,
+    border-color 180ms ease-out,
+    color 180ms ease-out;
+}
+
+.btn-pill-ghost:hover {
+  color: var(--color-text-primary);
+  border-color: var(--color-border-hover);
+  background: rgba(255, 255, 255, 0.07);
+  transform: translateY(-1px);
+}
+
+.btn-pill-ghost:focus-visible {
+  outline: 2px solid var(--color-text-primary);
+  outline-offset: 2px;
+}
+
+/* ─────────────────────────────────────────────────────────
+   Keyframes — only for entry + deliberate reward moments.
+   No more ambient floating / pulse loops.
+   ───────────────────────────────────────────────────────── */
+
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes level-up {
+  0% { transform: scale(0.92); opacity: 0; }
+  60% { transform: scale(1.04); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
